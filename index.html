@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="LeadFinder AI restaurant lead dashboard using OpenStreetMap data" />
+  <title>LeadFinder AI — Restaurant Leads</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="LeadFinder AI home">
+        <span class="brand-mark">L</span>
+        <span>LeadFinder <b>AI</b></span>
+      </a>
+      <span class="demo-pill">OpenStreetMap powered</span>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <p class="eyebrow">Restaurant prospecting, simplified</p>
+        <h1>Find your next great <span>restaurant lead.</span></h1>
+        <p class="hero-copy">Search local businesses, spot their digital gaps, and start a thoughtful conversation.</p>
+        <form class="search-bar" id="searchForm">
+          <label class="sr-only" for="areaSearch">Bangalore area</label>
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input id="areaSearch" type="search" placeholder="Search a Bangalore area, e.g. Indiranagar" autocomplete="off" />
+          <button type="submit">Search leads <span aria-hidden="true">→</span></button>
+        </form>
+      </section>
+
+      <section class="controls" aria-label="Lead filters">
+        <div class="filter-group">
+          <span class="filter-label">Filters</span>
+          <label class="checkbox-label"><input id="noWebsite" type="checkbox" /> <span> No Website Only</span></label>
+          <label>Minimum rating
+            <select id="minRating">
+              <option value="0">Any rating</option>
+              <option value="3.5">3.5+</option>
+              <option value="4">4.0+</option>
+              <option value="4.5">4.5+</option>
+            </select>
+          </label>
+          <label>Business type
+            <select id="businessType">
+              <option value="all">All types</option>
+              <option value="Cafe">Café</option>
+              <option value="Restaurant">Restaurant</option>
+              <option value="Bakery">Bakery</option>
+              <option value="Bar & Grill">Bar & Grill</option>
+            </select>
+          </label>
+          <label>Lead status
+            <select id="leadStatus">
+              <option value="all">All statuses</option>
+              <option value="Interested">Interested</option>
+              <option value="Follow Up">Follow Up</option>
+              <option value="Not Called">Not Called</option>
+            </select>
+          </label>
+        </div>
+        <button class="export-button" id="exportCsv" type="button">⇩ Export CSV</button>
+      </section>
+
+      <section class="summary-grid" aria-label="Lead summary">
+        <article class="summary-card"><span>Total leads</span><strong id="totalLeads">0</strong></article>
+        <article class="summary-card"><span>Calls made</span><strong id="callsMade">0</strong></article>
+        <article class="summary-card"><span>Interested leads</span><strong id="interestedLeads">0</strong></article>
+        <article class="summary-card"><span>Follow-ups due</span><strong id="followUpsDue">0</strong></article>
+      </section>
+
+      <section class="results-section" aria-labelledby="resultsHeading">
+        <div class="results-heading">
+          <div>
+            <p class="eyebrow" id="resultsSource">Ready to search</p>
+            <h2 id="resultsHeading">Restaurant leads <span id="resultCount">0</span></h2>
+          </div>
+          <p class="data-note" id="dataNote">Search a Bangalore locality to retrieve restaurants and cafés from OpenStreetMap.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Business name</th><th>Address</th><th>Rating</th><th>Reviews</th><th>Phone</th><th>Website</th><th>Business type</th><th>Lead score</th><th>Call status</th><th>Notes</th><th>Last contacted</th><th>Follow-up date</th><th>OpenStreetMap</th><th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="resultsBody"></tbody>
+          </table>
+          <div class="empty-state" id="emptyState" hidden>
+            <strong id="emptyTitle">Search a Bangalore locality to begin.</strong>
+            <span id="emptyMessage">Try Jalahalli, Yeshwanthpur, Rajajinagar, or Indiranagar.</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="modal-backdrop" id="callModal" hidden>
+    <section class="call-modal" role="dialog" aria-modal="true" aria-labelledby="callScriptTitle">
+      <button class="modal-x" id="closeModalX" type="button" aria-label="Close call script">×</button>
+      <p class="eyebrow">Owner call guide</p>
+      <h2 id="callScriptTitle">Call script</h2>
+      <p class="call-intro" id="callScriptLead"></p>
+      <div class="script-content" id="callScriptContent"></div>
+      <div class="modal-actions">
+        <button class="copy-button modal-copy" id="copyCallScript" type="button">Copy Call Script</button>
+        <button class="whatsapp-button" id="copyWhatsApp" type="button">Copy WhatsApp Follow-up</button>
+        <button class="close-button" id="closeModal" type="button">Close</button>
+      </div>
+    </section>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
